@@ -14,6 +14,9 @@ A luxury vintage music player for your own audio files and YouTube links. Built 
 - **Backup and restore:** one `.zip` with your library and audio files; restoring merges into the current box.
 - **Everywhere:** keyboard shortcuts, lock screen and headphone controls (Media Session), installable PWA with offline app shell, mobile-first layout, reduced-motion support.
 
+- **Opening scene:** a themed preloader (record spins up, needle drops) that plays once per session.
+- **Credit:** a subtle "Made by KpolitX" mark in the footer, the preloader and the full screen player.
+
 ## Run it
 
 ```bash
