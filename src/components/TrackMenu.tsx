@@ -6,8 +6,10 @@ import { usePlayback } from "@/lib/playback";
 import { shareTrack } from "@/lib/share";
 import Icon, { type IconName } from "./Icon";
 
-export default function TrackMenu({ track, up = false, withVideo = false, light = false }: {
-  track: Track; up?: boolean; withVideo?: boolean; light?: boolean;
+export interface MenuItem { icon: IconName; label: string; run: () => void; disabled?: boolean; danger?: boolean; mobileOnly?: boolean }
+
+export default function TrackMenu({ track, up = false, withVideo = false, light = false, extraItems = [] }: {
+  track: Track; up?: boolean; withVideo?: boolean; light?: boolean; extraItems?: MenuItem[];
 }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -24,7 +26,8 @@ export default function TrackMenu({ track, up = false, withVideo = false, light 
     return () => { document.removeEventListener("mousedown", onDown); document.removeEventListener("keydown", onKey, true); };
   }, [open]);
 
-  const items: { icon: IconName; label: string; run: () => void; danger?: boolean }[] = [
+  const items: MenuItem[] = [
+    ...extraItems,
     { icon: "listPlus", label: "Add to playlist", run: () => openDialog({ type: "addToPlaylist", trackId: track.id }) },
     { icon: "pencil", label: "Edit details", run: () => openDialog({ type: "renameTrack", trackId: track.id }) },
     { icon: "share", label: "Share", run: () => void shareTrack(track) },
@@ -40,11 +43,11 @@ export default function TrackMenu({ track, up = false, withVideo = false, light 
         <Icon name="more" />
       </button>
       {open && (
-        <div role="menu" className={`absolute right-0 z-30 w-52 rounded-2xl border border-brass-soft bg-paper p-1.5 shadow-xl ${up ? "bottom-full mb-1" : "top-full mt-1"}`}>
+        <div role="menu" className={`absolute right-0 z-40 w-56 rounded-2xl border border-brass-soft bg-paper p-1.5 shadow-xl ${up ? "bottom-full mb-1" : "top-full mt-1"}`}>
           {items.map((it) => (
-            <button key={it.label} role="menuitem" type="button"
+            <button key={it.label} role="menuitem" type="button" disabled={it.disabled}
               onClick={() => { setOpen(false); it.run(); }}
-              className={`flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-sm hover:bg-brass-soft/40 ${it.danger ? "text-rose" : "text-walnut"}`}>
+              className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm hover:bg-brass-soft/40 disabled:opacity-35 ${it.mobileOnly ? "sm:hidden " : ""}${it.danger ? "text-rose" : "text-walnut"}`}>
               <Icon name={it.icon} className="size-4" />
               {it.label}
             </button>

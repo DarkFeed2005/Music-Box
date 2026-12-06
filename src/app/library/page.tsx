@@ -68,7 +68,7 @@ export default function LibraryPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-5xl font-semibold">Library</h1>
+          <h1 className="font-display text-4xl font-semibold sm:text-5xl">Library</h1>
           <p className="mt-1 text-muted">
             {tracks.length} song{tracks.length === 1 ? "" : "s"}, {fmtBytes(bytes)} of your own files stored in this browser
           </p>
@@ -87,7 +87,7 @@ export default function LibraryPage() {
       </details>
 
       <div className="flex flex-wrap items-center gap-3">
-        <div className="relative min-w-52 flex-1">
+        <div className="relative min-w-40 flex-1 basis-full sm:basis-0">
           <Icon name="search" className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted" />
           <input className="input !pl-10" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search this list" aria-label="Search this list" />
         </div>
@@ -101,7 +101,7 @@ export default function LibraryPage() {
         <div className="flex rounded-full border border-brass-soft bg-paper p-1" role="group" aria-label="View">
           {(["list", "grid"] as const).map((v) => (
             <button key={v} type="button" aria-pressed={view === v} aria-label={`${v} view`} onClick={() => setView(v)}
-              className={`grid size-8 place-items-center rounded-full ${view === v ? "bg-walnut text-cream" : "text-walnut"}`}>
+              className={`grid size-9 place-items-center rounded-full pointer-coarse:size-11 ${view === v ? "bg-walnut text-cream" : "text-walnut"}`}>
               <Icon name={v} className="size-4" />
             </button>
           ))}

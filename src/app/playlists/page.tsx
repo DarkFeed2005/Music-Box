@@ -48,7 +48,7 @@ export default function PlaylistsPage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <h1 className="font-display text-5xl font-semibold">Playlists</h1>
+        <h1 className="font-display text-4xl font-semibold sm:text-5xl">Playlists</h1>
         <form onSubmit={onCreate} className="flex w-full gap-2 sm:w-auto">
           <input className="input sm:w-64" value={name} onChange={(e) => setName(e.target.value)} placeholder="New playlist name" aria-label="New playlist name" />
           <button className="btn btn-primary shrink-0" disabled={!name.trim()}><Icon name="plus" className="size-4" /> Create</button>
@@ -63,7 +63,7 @@ export default function PlaylistsPage() {
         ))}
       </div>
 
-      <section className="panel p-4 sm:p-6" aria-label={isFav ? "Favourites" : current!.name}>
+      <section className="panel min-w-0 p-3 sm:p-6" aria-label={isFav ? "Favourites" : current!.name}>
         <div className="mb-3 flex flex-wrap items-center justify-between gap-3 px-2">
           <div>
             <h2 className="font-display text-3xl font-semibold">{isFav ? "Favourites" : current!.name}</h2>
@@ -81,7 +81,7 @@ export default function PlaylistsPage() {
             <div className="flex rounded-full border border-brass-soft bg-paper p-1" role="group" aria-label="View">
               {(["list", "grid"] as const).map((v) => (
                 <button key={v} type="button" aria-pressed={view === v} aria-label={`${v} view`} onClick={() => setView(v)}
-                  className={`grid size-8 place-items-center rounded-full ${view === v ? "bg-walnut text-cream" : "text-walnut"}`}>
+                  className={`grid size-9 place-items-center rounded-full pointer-coarse:size-11 ${view === v ? "bg-walnut text-cream" : "text-walnut"}`}>
                   <Icon name={v} className="size-4" />
                 </button>
               ))}
@@ -92,8 +92,13 @@ export default function PlaylistsPage() {
         <TrackCollection
           tracks={items} view={view}
           empty={isFav ? "Tap the heart on any song to add it here." : "This playlist is empty. Use “Add to playlist” on any song."}
+          renderMenuItems={isFav ? undefined : (t, i) => [
+            { icon: "up", label: "Move up", disabled: i === 0, mobileOnly: view === "list", run: () => move(current!.id, t.id, -1) },
+            { icon: "down", label: "Move down", disabled: i === items.length - 1, mobileOnly: view === "list", run: () => move(current!.id, t.id, 1) },
+            { icon: "x", label: "Remove from playlist", mobileOnly: view === "list", run: () => toggle(current!.id, t.id) },
+          ]}
           renderExtra={isFav ? undefined : (t, i) => (
-            <span className="flex">
+            <span className="hidden sm:flex">
               <button type="button" className="icon-btn" disabled={i === 0} aria-label={`Move ${t.title} up`} onClick={() => move(current!.id, t.id, -1)}><Icon name="up" className="size-4" /></button>
               <button type="button" className="icon-btn" disabled={i === items.length - 1} aria-label={`Move ${t.title} down`} onClick={() => move(current!.id, t.id, 1)}><Icon name="down" className="size-4" /></button>
               <button type="button" className="icon-btn" aria-label={`Remove ${t.title} from playlist`} onClick={() => toggle(current!.id, t.id)}><Icon name="x" className="size-4" /></button>

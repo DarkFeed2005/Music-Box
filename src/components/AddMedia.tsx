@@ -87,7 +87,7 @@ export default function AddMedia() {
     <div className="space-y-4">
       <form onSubmit={addLinks} className="space-y-2">
         <label htmlFor="yt-link" className="block text-sm font-medium">Add a YouTube link</label>
-        <div className="flex gap-2">
+        <div className="flex min-w-0 gap-2">
           <input id="yt-link" className="input" value={url} onChange={(e) => setUrl(e.target.value)}
             placeholder="Paste one or more links" inputMode="url" autoComplete="off" aria-describedby={error ? "add-error" : undefined} />
           <button type="submit" className="btn btn-primary shrink-0" disabled={busy || !url.trim()}>

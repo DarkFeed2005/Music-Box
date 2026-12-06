@@ -22,7 +22,6 @@ body {
     radial-gradient(1100px 560px at 15% -8%, #fff6ec 0%, transparent 70%),
     radial-gradient(900px 500px at 100% 0%, #f3dcc8 0%, transparent 65%),
     var(--color-cream);
-  background-attachment: fixed;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -37,7 +36,7 @@ body {
   .btn-soft { @apply bg-brass-soft/50 text-walnut hover:bg-brass-soft; }
   .btn-danger { @apply bg-rose text-cream hover:bg-[#6f2e27]; }
   .icon-btn { @apply inline-grid size-10 shrink-0 place-items-center rounded-full text-walnut transition-colors hover:bg-brass-soft/50 disabled:pointer-events-none disabled:opacity-35; }
-  .input { @apply w-full rounded-full border border-brass-soft bg-paper px-4 py-2.5 text-sm text-walnut placeholder:text-muted/70; }
+  .input { @apply w-full min-w-0 rounded-full border border-brass-soft bg-paper px-4 py-2.5 text-base text-walnut placeholder:text-muted/70 sm:text-sm; }
   .panel { @apply rounded-[1.75rem] border border-brass-soft/80 bg-paper/85 shadow-[0_1px_0_#fff_inset,0_22px_44px_-28px_rgba(58,38,25,.5)]; }
   .chip { @apply rounded-full border border-brass-soft px-3.5 py-1.5 text-sm text-walnut transition-colors hover:bg-brass-soft/40; }
   .chip[aria-pressed="true"] { @apply border-walnut bg-walnut text-cream; }
@@ -57,6 +56,16 @@ body {
 .slider::-moz-range-track { height: 4px; border-radius: 999px; background: var(--rail, var(--color-brass-soft)); }
 .slider::-moz-range-progress { height: 4px; border-radius: 999px; background: var(--fill, var(--color-walnut)); }
 .slider::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--fill, var(--color-walnut)); border: 2px solid var(--color-paper); }
+
+/* ---- touch devices: bigger targets, no tap delay ---- */
+button, a, summary, label, input[type="range"] { touch-action: manipulation; }
+@media (pointer: coarse) {
+  .icon-btn { min-width: 2.75rem; min-height: 2.75rem; }
+  .chip { min-height: 2.75rem; display: inline-flex; align-items: center; gap: 0.375rem; }
+  .slider { height: 2.5rem; }
+  .slider::-webkit-slider-thumb { width: 20px; height: 20px; margin-top: -8px; }
+  .slider::-moz-range-thumb { width: 18px; height: 18px; }
+}
 
 /* ---- motion ---- */
 @keyframes disc-spin { to { transform: rotate(360deg); } }

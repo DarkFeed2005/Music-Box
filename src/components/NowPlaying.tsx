@@ -54,7 +54,7 @@ export default function NowPlaying() {
       <div className="relative z-10 flex flex-col items-center gap-2 pb-[env(safe-area-inset-bottom)]">
         <Watermark light />
         <div className="flex items-center gap-3 text-sm text-cream/70">
-        <span>Press Esc to exit</span>
+        <span className="hidden md:inline">Press Esc to exit</span>
         <button ref={exitRef} type="button" onClick={() => setPB({ fullscreen: false })} className="btn bg-cream/15 text-cream hover:bg-cream/25">Exit</button>
         </div>
       </div>

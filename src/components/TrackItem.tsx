@@ -6,7 +6,7 @@ import { usePlayback, engine } from "@/lib/playback";
 import { fmtTime } from "@/lib/format";
 import Cover from "./Cover";
 import Icon from "./Icon";
-import TrackMenu from "./TrackMenu";
+import TrackMenu, { type MenuItem } from "./TrackMenu";
 
 function Equalizer() {
   return (
@@ -18,8 +18,8 @@ function Equalizer() {
   );
 }
 
-export default function TrackItem({ track, queue, variant, extra }: {
-  track: Track; queue: string[]; variant: "list" | "grid"; extra?: ReactNode;
+export default function TrackItem({ track, queue, variant, extra, menuItems }: {
+  track: Track; queue: string[]; variant: "list" | "grid"; extra?: ReactNode; menuItems?: MenuItem[];
 }) {
   const active = useLibrary((s) => s.currentId === track.id);
   const play = useLibrary((s) => s.play);
@@ -48,8 +48,7 @@ export default function TrackItem({ track, queue, variant, extra }: {
         </button>
         <div className="mt-1 flex items-center justify-between">
           {heart}
-          {extra}
-          <TrackMenu track={track} />
+          <TrackMenu track={track} extraItems={menuItems} />
         </div>
       </li>
     );
@@ -70,7 +69,7 @@ export default function TrackItem({ track, queue, variant, extra }: {
       <span className="hidden w-14 text-right text-sm tabular-nums text-muted sm:block">{track.duration ? fmtTime(track.duration) : ""}</span>
       {extra}
       {heart}
-      <TrackMenu track={track} />
+      <TrackMenu track={track} extraItems={menuItems} />
     </li>
   );
 }

@@ -16,7 +16,7 @@ export default function Dialog({ open, onClose, title, children }: {
     <dialog
       ref={ref} onClose={onClose} aria-label={title}
       onClick={(e) => { if (e.target === ref.current) onClose(); }}
-      className="m-auto w-[min(28rem,calc(100vw-2rem))] rounded-[1.75rem] border border-brass-soft bg-paper p-0 text-walnut shadow-2xl"
+      className="m-auto max-h-[85dvh] w-[min(28rem,calc(100vw-2rem))] overflow-y-auto rounded-[1.75rem] border border-brass-soft bg-paper p-0 text-walnut shadow-2xl"
     >
       {open && (
         <div className="p-6">

@@ -12,7 +12,7 @@ export default function Toaster() {
             t.tone === "error" ? "bg-rose text-cream" : "bg-walnut text-cream"
           }`}>
           <span>{t.text}</span>
-          <button type="button" onClick={() => dismiss(t.id)} className="-mr-1 shrink-0 text-cream/70 hover:text-cream" aria-label="Dismiss">✕</button>
+          <button type="button" onClick={() => dismiss(t.id)} className="-my-2 -mr-2 grid size-10 shrink-0 place-items-center text-cream/70 hover:text-cream" aria-label="Dismiss">✕</button>
         </div>
       ))}
     </div>
