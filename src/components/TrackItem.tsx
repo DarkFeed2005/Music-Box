@@ -37,7 +37,7 @@ export default function TrackItem({ track, queue, variant, extra, menuItems }: {
 
   if (variant === "grid") {
     return (
-      <li className={`group rounded-3xl border p-3 transition-colors ${active ? "border-brass bg-brass-soft/35" : "border-brass-soft/70 bg-paper/70 hover:bg-paper"}`}>
+      <li className={`group rounded-3xl border p-3 backdrop-blur-md transition-colors ${active ? "border-brass/70 bg-brass-soft/40" : "border-white/70 bg-white/45 hover:bg-white/70"}`}>
         <button type="button" onClick={onPlay} aria-current={active} className="block w-full text-left">
           <span className="relative block aspect-square overflow-hidden rounded-2xl">
             <Cover track={track} className="size-full" />

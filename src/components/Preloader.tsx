@@ -20,7 +20,7 @@ export default function Preloader({ leaving }: { leaving: boolean }) {
       className={`fixed inset-0 z-[100] flex flex-col items-center justify-center gap-7 bg-cream px-6 transition-opacity duration-500 ${
         leaving ? "pointer-events-none opacity-0" : "opacity-100"
       }`}
-      style={{ background: "radial-gradient(900px 520px at 50% 35%, #fff6ec 0%, #f7e8dc 70%)" }}
+      style={{ background: "radial-gradient(700px 480px at 20% 15%, #f3d9a9 0%, transparent 60%), radial-gradient(600px 460px at 85% 80%, #efb7a2 0%, transparent 60%), #f7e8dc" }}
     >
       <Disc playing={needleDown} className="w-[min(58vw,15rem)]" />
       <div className="text-center">

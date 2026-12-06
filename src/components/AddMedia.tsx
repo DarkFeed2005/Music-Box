@@ -16,10 +16,12 @@ export default function AddMedia() {
   const [drag, setDrag] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
 
-  const playFirst = (id?: string) => {
-    if (!id) return;
+  /** Play a batch in the order it was added, then continue through the rest of the library. */
+  const playBatch = (ids: string[]) => {
+    if (!ids.length) return;
     const lib = useLibrary.getState();
-    lib.play(id, lib.tracks.map((t) => t.id));
+    const rest = lib.tracks.map((t) => t.id).filter((id) => !ids.includes(id));
+    lib.play(ids[0], [...ids, ...rest]);
   };
 
   async function addLinks(e: FormEvent) {
@@ -31,16 +33,16 @@ export default function AddMedia() {
     }
     setBusy(true);
     setError("");
-    let firstId: string | undefined;
+    const batch: string[] = [];
     let added = 0;
     let failed = 0;
     for (const ytId of ids) {
       const existing = useLibrary.getState().tracks.find((t) => t.ytId === ytId);
-      if (existing) { firstId ??= existing.id; continue; }
+      if (existing) { batch.push(existing.id); continue; }
       try {
         const meta = await fetchYouTubeMeta(ytId);
         const id = useLibrary.getState().addTrack({ kind: "youtube", ytId, ...meta });
-        firstId ??= id;
+        batch.push(id);
         added++;
       } catch { failed++; }
     }
@@ -51,8 +53,8 @@ export default function AddMedia() {
     ].filter(Boolean);
     if (problems.length) setError(problems.join(" ")); else setUrl("");
     if (added) toast(added === 1 ? "Added to your box" : `Added ${added} songs`, "success");
-    else if (firstId && !problems.length) toast("Already in your box");
-    playFirst(firstId);
+    else if (batch.length && !problems.length) toast("Already in your box");
+    playBatch(batch);
   }
 
   async function addFiles(list: FileList | File[]) {
@@ -60,7 +62,7 @@ export default function AddMedia() {
     if (!files.length) { setError("Choose audio files, such as MP3 or M4A."); return; }
     setBusy(true);
     setError("");
-    let firstId: string | undefined;
+    const batch: string[] = [];
     let added = 0;
     for (const f of files) {
       const id = newId();
@@ -73,14 +75,14 @@ export default function AddMedia() {
       }
       const duration = await readDuration(f);
       useLibrary.getState().addTrack({ id, kind: "file", ...parseFileName(f.name), size: f.size, duration, mime });
-      firstId ??= id;
+      batch.push(id);
       added++;
     }
     setBusy(false);
     if (fileRef.current) fileRef.current.value = "";
     navigator.storage?.persist?.().catch(() => {});
     if (added) toast(added === 1 ? "Added to your box" : `Added ${added} songs`, "success");
-    playFirst(firstId);
+    playBatch(batch);
   }
 
   return (

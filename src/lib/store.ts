@@ -20,6 +20,7 @@ interface Library {
   repeat: RepeatMode;
   view: ViewMode;
   nonce: number; // bumps on every "start playing" (not persisted)
+  upNext: string | null; // pre-picked next song so it can be preloaded (not persisted)
 
   addTrack: (t: NewTrack) => string;
   updateTrack: (id: string, patch: Partial<Track>) => void;
@@ -44,20 +45,35 @@ interface Library {
   importLibrary: (d: { tracks: Track[]; playlists: Playlist[] }) => void;
 }
 
+const activeQueue = (s: Library) =>
+  s.currentId && s.queue.includes(s.currentId) ? s.queue : s.tracks.map((t) => t.id);
+
+/** Which song follows the current one. `auto` = the song ended by itself. */
+function computeNext(s: Library, auto: boolean): string | undefined {
+  if (!s.currentId) return undefined;
+  const q = activeQueue(s);
+  const i = q.indexOf(s.currentId);
+  if (s.shuffle && q.length > 1) {
+    const others = q.filter((x) => x !== s.currentId);
+    return others[Math.floor(Math.random() * others.length)];
+  }
+  if (i >= 0 && i < q.length - 1) return q[i + 1];
+  if (!auto || s.repeat === "all") return q[0];
+  return undefined;
+}
+
 function start(s: Library, id: string, queue?: string[]): Partial<Library> {
   const history =
     s.currentId && s.currentId !== id ? [...s.history, s.currentId].slice(-50) : s.history;
-  return {
+  const patch: Partial<Library> = {
     currentId: id,
     nonce: s.nonce + 1,
     history,
     recent: [id, ...s.recent.filter((x) => x !== id)].slice(0, 30),
     ...(queue ? { queue } : {}),
   };
+  return { ...patch, upNext: computeNext({ ...s, ...patch } as Library, true) ?? null };
 }
-
-const activeQueue = (s: Library) =>
-  s.currentId && s.queue.includes(s.currentId) ? s.queue : s.tracks.map((t) => t.id);
 
 export const useLibrary = create<Library>()(
   persist(
@@ -74,6 +90,7 @@ export const useLibrary = create<Library>()(
       repeat: "off",
       view: "list",
       nonce: 0,
+      upNext: null,
 
       addTrack: (t) => {
         const id = t.id ?? newId();
@@ -91,6 +108,7 @@ export const useLibrary = create<Library>()(
           queue: s.queue.filter((x) => x !== id),
           history: s.history.filter((x) => x !== id),
           currentId: s.currentId === id ? null : s.currentId,
+          upNext: s.upNext === id ? null : s.upNext,
         }));
       },
       toggleFav: (id) =>
@@ -101,15 +119,9 @@ export const useLibrary = create<Library>()(
         set((s) => {
           if (!s.currentId) return {};
           if (auto && s.repeat === "one") return { nonce: s.nonce + 1 };
-          const q = activeQueue(s);
-          const i = q.indexOf(s.currentId);
-          let nid: string | undefined;
-          if (s.shuffle && q.length > 1) {
-            const others = q.filter((x) => x !== s.currentId);
-            nid = others[Math.floor(Math.random() * others.length)];
-          } else if (i >= 0 && i < q.length - 1) nid = q[i + 1];
-          else if (!auto || s.repeat === "all") nid = q[0];
-          return nid ? start(s, nid, q) : {};
+          const picked = s.upNext && s.upNext !== s.currentId && s.tracks.some((t) => t.id === s.upNext) ? s.upNext : undefined;
+          const nid = picked ?? computeNext(s, auto);
+          return nid ? start(s, nid, activeQueue(s)) : {};
         }),
       prevTrack: () =>
         set((s) => {
@@ -164,8 +176,13 @@ export const useLibrary = create<Library>()(
 
       setVolume: (v) => set({ volume: Math.min(1, Math.max(0, v)), muted: false }),
       toggleMute: () => set((s) => ({ muted: !s.muted })),
-      toggleShuffle: () => set((s) => ({ shuffle: !s.shuffle })),
-      cycleRepeat: () => set((s) => ({ repeat: s.repeat === "off" ? "all" : s.repeat === "all" ? "one" : "off" })),
+      toggleShuffle: () =>
+        set((s) => ({ shuffle: !s.shuffle, upNext: computeNext({ ...s, shuffle: !s.shuffle }, true) ?? null })),
+      cycleRepeat: () =>
+        set((s) => {
+          const repeat: RepeatMode = s.repeat === "off" ? "all" : s.repeat === "all" ? "one" : "off";
+          return { repeat, upNext: computeNext({ ...s, repeat }, true) ?? null };
+        }),
       setView: (view) => set({ view }),
 
       importLibrary: (d) =>
@@ -200,5 +217,9 @@ export const useLibrary = create<Library>()(
     }
   )
 );
+
+/** Pre-pick the next song after a page reload so it can be preloaded. */
+export const primeUpNext = () =>
+  useLibrary.setState((s) => ({ upNext: computeNext(s, true) ?? null }));
 
 export const useCurrentTrack = () => useLibrary((s) => s.tracks.find((t) => t.id === s.currentId));

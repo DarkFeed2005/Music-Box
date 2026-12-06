@@ -7,7 +7,7 @@ import { NAV } from "./SiteHeader";
 export default function MobileTabs() {
   const path = usePathname();
   return (
-    <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-30 border-t border-brass-soft/70 bg-cream/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden">
+    <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-30 glass-bar border-t pb-[env(safe-area-inset-bottom)] md:hidden">
       <ul className="mx-auto grid max-w-md grid-cols-3">
         {NAV.map((n) => {
           const active = path === n.href;

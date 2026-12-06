@@ -41,7 +41,7 @@ export default function NowPlaying() {
       {track?.thumb && (
         <div aria-hidden className="absolute inset-0 scale-125 bg-cover bg-center opacity-25 blur-3xl" style={{ backgroundImage: `url(${track.thumb})` }} />
       )}
-      <div className="relative z-10 flex w-full max-w-md flex-1 flex-col items-center justify-center gap-6 py-6">
+      <div className="glass-dark relative z-10 my-4 flex w-full max-w-md flex-1 flex-col items-center justify-center gap-6 rounded-[2rem] px-6 py-8">
         <Disc track={track} playing={playing} className="w-[min(72vw,46vh)]" />
         <div className="text-center">
           <h2 className="line-clamp-2 font-display text-4xl font-semibold leading-tight">{track?.title ?? "Your box is quiet"}</h2>

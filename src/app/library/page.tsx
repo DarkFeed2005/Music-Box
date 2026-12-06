@@ -88,7 +88,7 @@ export default function LibraryPage() {
 
       <div className="flex flex-wrap items-center gap-3">
         <div className="relative min-w-40 flex-1 basis-full sm:basis-0">
-          <Icon name="search" className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted" />
+          <Icon name="search" className="pointer-events-none absolute left-4 top-1/2 z-10 size-4 -translate-y-1/2 text-muted" />
           <input className="input !pl-10" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search this list" aria-label="Search this list" />
         </div>
         <label className="sr-only" htmlFor="sort">Sort by</label>
@@ -98,7 +98,7 @@ export default function LibraryPage() {
           <option value="artist">Artist</option>
           <option value="favourites">Favourites first</option>
         </select>
-        <div className="flex rounded-full border border-brass-soft bg-paper p-1" role="group" aria-label="View">
+        <div className="flex rounded-full border border-white/70 bg-white/45 p-1 backdrop-blur-md" role="group" aria-label="View">
           {(["list", "grid"] as const).map((v) => (
             <button key={v} type="button" aria-pressed={view === v} aria-label={`${v} view`} onClick={() => setView(v)}
               className={`grid size-9 place-items-center rounded-full pointer-coarse:size-11 ${view === v ? "bg-walnut text-cream" : "text-walnut"}`}>

@@ -43,7 +43,7 @@ export default function TrackMenu({ track, up = false, withVideo = false, light 
         <Icon name="more" />
       </button>
       {open && (
-        <div role="menu" className={`absolute right-0 z-40 w-56 rounded-2xl border border-brass-soft bg-paper p-1.5 shadow-xl ${up ? "bottom-full mb-1" : "top-full mt-1"}`}>
+        <div role="menu" className={`absolute right-0 z-40 w-56 glass-strong rounded-2xl p-1.5 ${up ? "bottom-full mb-1" : "top-full mt-1"}`}>
           {items.map((it) => (
             <button key={it.label} role="menuitem" type="button" disabled={it.disabled}
               onClick={() => { setOpen(false); it.run(); }}

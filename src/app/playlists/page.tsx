@@ -78,7 +78,7 @@ export default function PlaylistsPage() {
                 <button type="button" className="icon-btn !text-rose" aria-label="Delete playlist" onClick={() => openDialog({ type: "deletePlaylist", playlistId: current!.id })}><Icon name="trash" /></button>
               </>
             )}
-            <div className="flex rounded-full border border-brass-soft bg-paper p-1" role="group" aria-label="View">
+            <div className="flex rounded-full border border-white/70 bg-white/45 p-1 backdrop-blur-md" role="group" aria-label="View">
               {(["list", "grid"] as const).map((v) => (
                 <button key={v} type="button" aria-pressed={view === v} aria-label={`${v} view`} onClick={() => setView(v)}
                   className={`grid size-9 place-items-center rounded-full pointer-coarse:size-11 ${view === v ? "bg-walnut text-cream" : "text-walnut"}`}>
